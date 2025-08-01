@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ifeanyi's Advanced Dashboard</title>
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #000000;
+            font-family: 'Roboto', sans-serif;
+            color: #fff;
+            overflow: auto;
+            padding: 10px;
+        }
+        .dashboard {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 15px;
+            border-radius: 10px;
+            border: 2px solid #800080;
+            box-shadow: 0 4px 10px rgba(128, 0, 128, 0.4);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 15px rgba(255, 64, 64, 0.5);
+        }
+        .card h2 {
+            color: #ff4040;
+            margin: 0 0 10px;
+            text-align: center;
+            font-size: 1.3rem;
+            text-transform: uppercase;
+        }
+        .tasks input {
+            width: 65%;
+            padding: 5px;
+            margin: 8px 0;
+            border: 1px solid #800080;
+            border-radius: 5px;
+            background: rgba(0, 0, 0, 0.3);
+            color: #fff;
+            font-size: 0.9rem;
+        }
+        .tasks button {
+            padding: 5px 8px;
+            background: #800080;
+            border: 1px solid #ff4040;
+            border-radius: 5px;
+            color: #fff;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background 0.3s;
+        }
+        .tasks button:hover {
+            background: #660066;
+        }
+        .tasks ul {
+            list-style: none;
+            padding: 0;
+        }
+        .tasks ul li {
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 0;
+            color: #d3d3d3;
+            font-size: 0.9rem;
+        }
+        .tasks ul li button {
+            background: #ff4040;
+            border: none;
+            padding: 2px 6px;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+        .tasks ul li button:hover {
+            background: #cc3333;
+        }
+        .weather {
+            text-align: center;
+        }
+        .weather p {
+            margin: 5px 0;
+            font-size: 1rem;
+        }
+        .clock {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #ff4040;
+            margin-top: 10px;
+        }
+        .calendar {
+            text-align: center;
+        }
+        .calendar p {
+            margin: 5px 0;
+            font-size: 1rem;
+        }
+        .notes textarea {
+            width: 100%;
+            height: 80px;
+            padding: 5px;
+            margin-top: 10px;
+            border: 1px solid #800080;
+            border-radius: 5px;
+            background: rgba(0, 0, 0, 0.3);
+            color: #fff;
+            font-size: 0.9rem;
+            resize: vertical;
+        }
+        .quotes {
+            text-align: center;
+        }
+        .quotes p {
+            margin: 10px 0;
+            font-style: italic;
+            color: #d3d3d3;
+            font-size: 1rem;
+        }
+        .music-player {
+            text-align: center;
+        }
+        .music-player audio {
+            width: 100%;
+            margin-top: 10px;
+        }
+        .music-player button {
+            padding: 5px 8px;
+            margin: 5px;
+            background: #800080;
+            border: 1px solid #ff4040;
+            border-radius: 5px;
+            color: #fff;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background 0.3s;
+        }
+        .music-player button:hover {
+            background: #660066;
+        }
+        @media (max-width: 600px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+                padding: 5px;
+            }
+            .card {
+                padding: 10px;
+            }
+            .card h2 {
+                font-size: 1.1rem;
+            }
+            .tasks input {
+                width: 55%;
+                font-size: 0.8rem;
+            }
+            .tasks button {
+                font-size: 0.8rem;
+            }
+            .tasks ul li {
+                font-size: 0.8rem;
+            }
+            .tasks ul li button {
+                font-size: 0.7rem;
+                padding: 1px 4px;
+            }
+            .weather p, .calendar p, .quotes p {
+                font-size: 0.9rem;
+            }
+            .clock {
+                font-size: 1rem;
+            }
+            .notes textarea {
+                height: 60px;
+                font-size: 0.8rem;
+            }
+            .music-player button {
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <div class="card tasks">
+            <h2>Tasks</h2>
+            <input type="text" id="task-input" placeholder="Add a task...">
+            <button onclick="addTask()">Add</button>
+            <ul id="task-list">
+                <li>Finish dashboard project <button onclick="deleteTask(this)">Delete</button></li>
+                <li>Plan Girlfriend's Day surprise <button onclick="deleteTask(this)">Delete</button></li>
+            </ul>
+        </div>
+        <div class="card weather">
+            <h2>Weather</h2>
+            <div id="weather-data">
+                <p>Loading weather...</p>
+            </div>
+            <div class="clock" id="clock"></div>
+        </div>
+        <div class="card calendar">
+            <h2>Calendar</h2>
+            <p>Today: <span id="calendar-date"></span></p>
+            <p>Event: National Girlfriend's Day!</p>
+        </div>
+        <div class="card notes">
+            <h2>Notes</h2>
+            <textarea id="notes-input" placeholder="Write your thoughts..."></textarea>
+        </div>
+        <div class="card quotes">
+            <h2>Quotes</h2>
+            <p id="quote-text">Loading quote...</p>
+        </div>
+        <div class="card music-player">
+            <h2>Music Player</h2>
+            <audio id="audio-player" controls>
+                <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+                <!-- Placeholder for Can I Be Him: <source src="https://www.example.com/can-i-be-him.mp3" type="audio/mpeg"> -->
+                Your browser does not support the audio element.
+            </audio>
+            <button onclick="playPause()">Play/Pause</button>
+            <button onclick="stop()">Stop</button>
+        </div>
+    </div>
+    <script>
+        // Real-time clock
+        function updateClock() {
+            const now = new Date();
+            const clockElement = document.getElementById('clock');
+            clockElement.textContent = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // Current date
+        const dateElement = document.getElementById('calendar-date');
+        const now = new Date();
+        dateElement.textContent = now.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+
+        // Task management
+        function addTask() {
+            const input = document.getElementById('task-input');
+            const taskText = input.value.trim();
+            if (taskText) {
+                const li = document.createElement('li');
+                li.innerHTML = `${taskText} <button onclick="deleteTask(this)">Delete</button>`;
+                document.getElementById('task-list').appendChild(li);
+                input.value = '';
+            }
+        }
+
+        function deleteTask(button) {
+            button.parentElement.remove();
+        }
+
+        // Weather API (replace 'YOUR_API_KEY' with a valid OpenWeatherMap key)
+        async function fetchWeather() {
+            const apiKey = 'YOUR_API_KEY'; // Get from https://openweathermap.org/api
+            const city = 'Akure';
+            const url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`;
+            try {
+                const response = await fetch(url);
+                const data = await response.json();
+                const weatherDiv = document.getElementById('weather-data');
+                weatherDiv.innerHTML = `
+                    <p>${city}, Nigeria</p>
+                    <p>Today: ${data.main.temp}°C, ${data.weather[0].description}</p>
+                `;
+            } catch (error) {
+                document.getElementById('weather-data').innerHTML = '<p>Weather data unavailable. Check API key.</p>';
+            }
+        }
+        fetchWeather();
+
+        // Random quotes
+        const quotes = [
+            "Love is not only something you feel, it is something you do. - David Wilkerson",
+            "The best thing to hold onto in life is each other. - Audrey Hepburn",
+            "We are most alive when we're in love. - John Updike"
+        ];
+        function displayQuote() {
+            const quoteElement = document.getElementById('quote-text');
+            const randomIndex = Math.floor(Math.random() * quotes.length);
+            quoteElement.textContent = quotes[randomIndex];
+        }
+        displayQuote();
+
+        // Music player controls
+        const audioPlayer = document.getElementById('audio-player');
+        function playPause() {
+            if (audioPlayer.paused) {
+                audioPlayer.play();
+            } else {
+                audioPlayer.pause();
+            }
+        }
+        function stop() {
+            audioPlayer.pause();
+            audioPlayer.currentTime = 0;
+        }
+    </script>
+</body>
+</html>
